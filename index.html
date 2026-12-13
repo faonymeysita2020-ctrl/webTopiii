@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOPISTORE - Toko Topi Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">TOPI<span>STORE</span></h2>
+
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div id="auth-actions" class="auth-actions">
+                    <button class="auth-button" onclick="bukaModalAuth('login')">Masuk</button>
+                    <button class="auth-button daftar-button" onclick="bukaModalAuth('daftar')">Daftar</button>
+                </div>
+                <button class="cart-button" onclick="toggleCart()">
+                    🛒 Keranjang (<span id="cart-count">0</span>)
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Temukan Topi Favoritmu!</h1>
+            <p>
+                Tampil lebih keren dan percaya diri dengan koleksi
+                topi terbaik dari TOPISTORE.
+            </p>
+            <a href="#produk" class="btn">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="produk-section" id="produk">
+        <h2>Koleksi Topi Kami</h2>
+        <p class="subtitle">Pilih topi favorit sesuai gayamu</p>
+
+        <div class="produk-container" id="produk-container">
+
+            <!-- Produk dibuat melalui JavaScript -->
+
+        </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="tentang" id="tentang">
+        <h2>Tentang TOPISTORE</h2>
+        <p>
+            TOPISTORE merupakan toko online yang menyediakan
+            berbagai pilihan topi berkualitas dengan desain modern,
+            harga terjangkau, dan nyaman digunakan.
+        </p>
+    </section>
+
+    <!-- KERANJANG -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-box">
+            <div class="cart-header">
+                <h2>Keranjang Belanja</h2>
+                <button onclick="toggleCart()" class="close-btn">×</button>
+            </div>
+
+            <div id="cart-items">
+                <p>Keranjang masih kosong.</p>
+            </div>
+
+            <div class="cart-footer">
+                <h3>Total: <span id="cart-total">Rp0</span></h3>
+                <form id="checkout-form" class="checkout-form">
+                    <h4>Data Pemesan</h4>
+                    <div class="checkout-field">
+                        <label for="checkout-nama">Nama pemesan</label>
+                        <input id="checkout-nama" type="text" autocomplete="name"
+                               placeholder="Nama lengkap" required>
+                    </div>
+                    <div class="checkout-field">
+                        <label for="checkout-alamat">Alamat</label>
+                        <textarea id="checkout-alamat" autocomplete="street-address"
+                                  placeholder="Alamat lengkap pengiriman" required></textarea>
+                    </div>
+                    <div class="checkout-field">
+                        <label for="checkout-hp">Nomor HP</label>
+                        <input id="checkout-hp" type="tel" inputmode="tel"
+                               autocomplete="tel" placeholder="Contoh: 081234567890"
+                               minlength="8" maxlength="20" required>
+                    </div>
+                </form>
+                <button class="checkout-btn" onclick="checkout()">
+                    Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN DAN DAFTAR -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-modal">
+            <button class="auth-close" onclick="tutupModalAuth()" aria-label="Tutup">&times;</button>
+
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active" onclick="gantiModeAuth('login')">Masuk</button>
+                <button id="tab-daftar" class="auth-tab" onclick="gantiModeAuth('daftar')">Daftar</button>
+            </div>
+
+            <form id="auth-form">
+                <div id="nama-group" class="form-group" hidden>
+                    <label for="auth-nama">Nama</label>
+                    <input id="auth-nama" type="text" autocomplete="name" placeholder="Nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-email">Email</label>
+                    <input id="auth-email" type="email" autocomplete="email" required placeholder="nama@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="Minimal 6 karakter">
+                </div>
+
+                <p id="auth-message" class="auth-message"></p>
+                <button id="auth-submit" type="submit" class="auth-submit">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 TOPISTORE. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
